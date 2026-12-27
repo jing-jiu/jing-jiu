@@ -5,6 +5,9 @@ on:
     branches:
       - master
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -24,15 +27,14 @@ jobs:
           npx hexo g
       - name: Hexo Deploy
         env:
-          SSH_PRIVATE: ${{ secrets.HEXO_DEPLOY }}
           GIT_NAME: jing-jiu
           GIT_EMAIL: 1482877448@qq.com
-          GITHUB_REPO: github.com/jing-jiu/jing-jiu
+          GITHUB_REPO: github.com/jing-jiu/jing-jiu.git
         run: |
           cd ./public && git init && git checkout -B blog && git add .
-          git config user.name "jing-jiu"
-          git config user.email "1482877448@qq.com"
+          git config user.name "$GIT_NAME"
+          git config user.email "$GIT_EMAIL"
           touch README
           git add .
           git commit -m "GitHub Actions Auto Builder at $(date +'%Y-%m-%d %H:%M:%S')"
-          git push --force --quiet "https://${{ secrets.HEXO_DEPLOY }}@$GITHUB_REPO" blog:blog
+          git push --force --quiet "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@$GITHUB_REPO" blog:blog
