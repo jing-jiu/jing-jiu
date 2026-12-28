@@ -8,30 +8,40 @@
   <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
   <style>
     :root {
-      --primary: #1677ff;
-      --primary-hover: #4096ff;
-      --primary-active: #0958d9;
-      --primary-soft: #e6f4ff;
-      --primary-border: #91caff;
-      --bg-top: #f0f5ff;
-      --bg-bottom: #f6f8fb;
+      --scale: 1;
+      --accent: #c83e2b;
+      --accent-dark: #a62c1c;
+      --accent-hover: #d94a36;
+      --accent-soft: #fdf0ed;
+      --accent-border: #f2bfb7;
+      --bg-top: #f4efe6;
+      --bg-bottom: #f8f6f1;
       --card-bg: #ffffff;
-      --text-main: #111827;
-      --text-secondary: #4b5563;
-      --text-muted: #8c96a6;
-      --border: #e5eaf2;
-      --success: #16a34a;
-      --success-bg: #ecfdf3;
-      --warning: #d97706;
-      --warning-bg: #fffbeb;
-      --error: #dc2626;
+      --surface-subtle: #f6f3ec;
+      --text-main: #1c1917;
+      --text-secondary: #44403c;
+      --text-muted: #78716c;
+      --border: #e5dfd5;
+      --border-strong: #d6cec2;
+      --live: #15803d;
+      --live-bg: #e8f7ee;
+      --live-border: #bbf0cf;
+      --loading: #b45309;
+      --loading-bg: #fef5e7;
+      --loading-border: #f8d59b;
+      --error: #b91c1c;
       --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --radius-xl: 24px;
       --radius-lg: 18px;
       --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-card: 0 6px 24px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-hover: 0 8px 20px rgba(22, 119, 255, 0.12);
-      --shadow-active: 0 10px 24px rgba(22, 119, 255, 0.28);
+      --shadow-card: 0 8px 28px rgba(42, 31, 20, 0.07), 0 1px 3px rgba(42, 31, 20, 0.05);
+      --shadow-btn: 0 6px 18px rgba(200, 62, 43, 0.28);
+      --shadow-station: 0 3px 10px rgba(42, 31, 20, 0.04);
+    }
+
+    html.large-text {
+      --scale: 1.16;
     }
 
     * {
@@ -42,98 +52,140 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 24px 16px calc(32px + env(safe-area-inset-bottom, 0px));
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 260px, var(--bg-bottom) 100%);
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom, 0px));
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 300px, var(--bg-bottom) 100%);
       color: var(--text-main);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
     }
 
-    /* Header */
+    /* Top Header */
     .page-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 18px;
-      padding: 0 4px;
+      padding: 2px 4px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      min-width: 0;
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #d64935 0%, #a62c1c 100%);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(22, 119, 255, 0.25);
+      box-shadow: 0 5px 14px rgba(166, 44, 28, 0.28);
       flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
     }
 
     .page-title {
       margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: calc(25px * var(--scale));
+      font-weight: 800;
+      letter-spacing: 0.02em;
       color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .page-clock {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: calc(17px * var(--scale));
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      padding: 6px 13px;
       border-radius: 999px;
       white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(42, 31, 20, 0.04);
     }
 
-    /* Hero Player Card */
+    .font-toggle-btn {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .font-toggle-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .font-toggle-btn.is-on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Main Player Console */
     .player-card {
       position: relative;
       overflow: hidden;
       background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px 22px 20px;
       box-shadow: var(--shadow-card);
-      margin-bottom: 22px;
+      margin-bottom: 24px;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     .player-card.is-playing {
-      border-color: var(--primary-border);
-      background: linear-gradient(145deg, #ffffff 0%, #f5faff 100%);
+      border-color: var(--accent-border);
+      background: linear-gradient(160deg, #ffffff 0%, #fffaf8 100%);
     }
 
     .player-card.is-loading {
-      border-color: var(--primary-border);
+      border-color: var(--loading-border);
     }
 
-    /* Top Indeterminate Shimmer Bar during loading */
+    /* Loading Shimmer Bar */
     .loading-track {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 3px;
-      background: var(--primary-soft);
+      height: 4px;
+      background: var(--loading-bg);
       overflow: hidden;
       opacity: 0;
       transition: opacity 0.2s ease;
@@ -148,10 +200,10 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 42%;
+      width: 44%;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(22, 119, 255, 0) 0%, #1677ff 50%, #69b1ff 85%, rgba(105, 177, 255, 0) 100%);
-      animation: shimmer-slide 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      background: linear-gradient(90deg, rgba(200, 62, 43, 0) 0%, #d97706 45%, #c83e2b 85%, rgba(200, 62, 43, 0) 100%);
+      animation: shimmer-slide 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
     }
 
     @keyframes shimmer-slide {
@@ -161,18 +213,19 @@
 
     .player-top {
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 12px;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
     }
 
-    /* Visual Station Emblem */
+    /* Tactile Radio Speaker / Dial Emblem */
     .player-emblem {
       position: relative;
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background: #f1f5f9;
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -182,31 +235,33 @@
     }
 
     .player-card.is-playing .player-emblem {
-      background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
+      background: linear-gradient(145deg, #d64935 0%, #a62c1c 100%);
+      border-color: transparent;
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(22, 119, 255, 0.3);
+      box-shadow: 0 8px 20px rgba(166, 44, 28, 0.3);
     }
 
     .player-card.is-loading .player-emblem {
-      background: var(--primary-soft);
-      color: var(--primary);
+      background: var(--loading-bg);
+      border-color: var(--loading-border);
+      color: var(--loading);
     }
 
     .emblem-ripple {
       position: absolute;
-      inset: -4px;
-      border-radius: 17px;
-      border: 2px solid rgba(22, 119, 255, 0.35);
+      inset: -5px;
+      border-radius: 22px;
+      border: 2px solid rgba(200, 62, 43, 0.36);
       opacity: 0;
       pointer-events: none;
     }
 
     .player-card.is-playing .emblem-ripple {
-      animation: ripple-out 2s cubic-bezier(0.15, 0.75, 0.35, 1) infinite;
+      animation: ripple-out 2.1s cubic-bezier(0.15, 0.75, 0.35, 1) infinite;
     }
 
     @keyframes ripple-out {
-      0% { transform: scale(0.95); opacity: 0.75; }
+      0% { transform: scale(0.95); opacity: 0.78; }
       100% { transform: scale(1.22); opacity: 0; }
     }
 
@@ -219,225 +274,288 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 4px;
     }
 
     .now-label {
-      font-size: 12px;
-      font-weight: 500;
+      font-size: calc(14px * var(--scale));
+      font-weight: 600;
       color: var(--text-muted);
     }
 
-    .now-station {
-      margin: 0;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: -0.01em;
-      word-break: break-word;
-    }
-
-    .now-program {
-      margin-top: 4px;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      min-height: 20px;
-    }
-
-    /* Status Pill */
+    /* High-visibility Status Badge */
     .status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 7px;
+      padding: 5px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
+      font-size: calc(14px * var(--scale));
+      font-weight: 700;
       white-space: nowrap;
       flex-shrink: 0;
-      background: #f3f4f6;
+      background: var(--surface-subtle);
       color: var(--text-secondary);
-      transition: all 0.2s ease;
+      border: 1px solid var(--border);
     }
 
     .status-dot {
-      width: 7px;
-      height: 7px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: currentColor;
       flex-shrink: 0;
     }
 
     .status-badge.status-live {
-      background: var(--success-bg);
-      color: var(--success);
+      background: var(--live-bg);
+      border-color: var(--live-border);
+      color: var(--live);
     }
 
     .status-badge.status-live .status-dot {
-      box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+      box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.55);
       animation: live-beacon 1.6s infinite;
     }
 
     @keyframes live-beacon {
-      0% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55); }
-      70% { box-shadow: 0 0 0 6px rgba(22, 163, 74, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(21, 128, 61, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
     }
 
     .status-badge.status-loading {
-      background: var(--primary-soft);
-      color: var(--primary-active);
+      background: var(--loading-bg);
+      border-color: var(--loading-border);
+      color: var(--loading);
     }
 
     .status-badge.status-loading .status-dot {
-      width: 11px;
-      height: 11px;
+      width: 13px;
+      height: 13px;
       border-radius: 50%;
       background: transparent;
-      border: 2px solid rgba(22, 119, 255, 0.25);
-      border-top-color: var(--primary);
+      border: 2.2px solid rgba(180, 83, 9, 0.25);
+      border-top-color: var(--loading);
       animation: spin 0.75s linear infinite;
     }
 
     .status-badge.status-paused {
-      background: var(--warning-bg);
-      color: var(--warning);
+      background: #f5f3ef;
+      border-color: var(--border-strong);
+      color: var(--text-secondary);
     }
 
     .status-badge.status-error {
       background: var(--error-bg);
+      border-color: var(--error-border);
       color: var(--error);
     }
 
+    .now-station {
+      margin: 0;
+      font-size: calc(27px * var(--scale));
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    .now-program {
+      margin-top: 5px;
+      font-size: calc(16px * var(--scale));
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    /* Plain-language Status Bar */
     .status-detail {
-      font-size: 12.5px;
-      color: var(--text-muted);
+      font-size: calc(15px * var(--scale));
+      font-weight: 500;
+      color: var(--text-secondary);
       margin-bottom: 16px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: #f8fafc;
-      border: 1px solid #eef2f7;
-      min-height: 36px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.2s ease;
     }
 
     .status-detail.is-error {
       color: var(--error);
       background: var(--error-bg);
-      border-color: #fecaca;
+      border-color: var(--error-border);
+      font-weight: 600;
     }
 
     .status-detail.is-loading {
-      color: var(--primary-active);
-      background: #f0f7ff;
-      border-color: #bae0ff;
+      color: var(--loading);
+      background: var(--loading-bg);
+      border-color: var(--loading-border);
     }
 
-    /* Controls Bar */
-    .controls-row {
+    /* Big Primary Action Row */
+    .primary-actions {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .ctrl-btn {
+    .play-hero-btn {
+      flex: 1 1 220px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      height: 42px;
-      padding: 0 16px;
-      border-radius: 11px;
-      font-size: 14px;
-      font-weight: 600;
+      gap: 10px;
+      min-height: 60px;
+      padding: 12px 22px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(135deg, #d64935 0%, #b02f1e 100%);
+      color: #ffffff;
+      font-size: calc(21px * var(--scale));
+      font-weight: 800;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      border: 1px solid #d9e2ec;
-      background: #ffffff;
-      color: var(--text-main);
-      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+      box-shadow: var(--shadow-btn);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
       user-select: none;
     }
 
-    .ctrl-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: #fafdff;
+    .play-hero-btn:hover {
+      background: linear-gradient(135deg, #e0533f 0%, #c03624 100%);
+      box-shadow: 0 8px 22px rgba(200, 62, 43, 0.34);
     }
 
-    .ctrl-btn:active:not(:disabled) {
-      transform: scale(0.97);
+    .play-hero-btn:active {
+      transform: scale(0.98);
     }
 
-    .ctrl-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+    .play-hero-btn.is-playing-btn {
+      background: #292524;
+      box-shadow: 0 6px 16px rgba(28, 25, 23, 0.22);
     }
 
-    .ctrl-btn-primary {
-      background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
-      border-color: transparent;
-      color: #ffffff;
-      min-width: 114px;
-      box-shadow: 0 4px 12px rgba(22, 119, 255, 0.26);
+    .play-hero-btn.is-playing-btn:hover {
+      background: #44403c;
     }
 
-    .ctrl-btn-primary:hover:not(:disabled) {
-      background: linear-gradient(135deg, #4096ff 0%, #1677ff 100%);
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(22, 119, 255, 0.32);
+    .retry-hero-btn {
+      flex: 0 1 auto;
+      min-height: 60px;
+      padding: 12px 20px;
+      border-radius: 16px;
+      border: 2px solid var(--error);
+      background: #ffffff;
+      color: var(--error);
+      font-size: calc(18px * var(--scale));
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
     }
 
-    .ctrl-btn-primary:disabled {
-      box-shadow: none;
+    .retry-hero-btn:hover {
+      background: var(--error-bg);
     }
 
-    /* Volume Controls */
-    .volume-wrap {
+    /* Senior-friendly Volume Row with Big +/- Buttons */
+    .volume-panel {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-left: auto;
-      padding: 0 10px 0 4px;
-      height: 42px;
-      border-radius: 11px;
-      background: #f8fafc;
-      border: 1px solid #edf2f7;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: var(--surface-subtle);
+      border: 1.5px solid var(--border);
+    }
+
+    .vol-step-btn {
+      min-width: 56px;
+      height: 46px;
+      padding: 0 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: calc(16px * var(--scale));
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .vol-step-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .vol-step-btn:active {
+      transform: scale(0.95);
     }
 
     .mute-btn {
-      width: 34px;
-      height: 34px;
+      width: 46px;
+      height: 46px;
       padding: 0;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-main);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      transition: color 0.18s ease, background 0.18s ease;
+      transition: all 0.15s ease;
     }
 
     .mute-btn:hover {
-      background: #e6f4ff;
-      color: var(--primary);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mute-btn.is-muted {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+
+    .volume-slider-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 80px;
+      padding: 0 4px;
+    }
+
+    .volume-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: calc(13.5px * var(--scale));
+      font-weight: 700;
+      color: var(--text-secondary);
     }
 
     .volume-slider {
       -webkit-appearance: none;
       appearance: none;
-      width: 92px;
-      height: 5px;
+      width: 100%;
+      height: 10px;
       border-radius: 999px;
-      background: #dbe4f0;
+      background: #ddd6cb;
       outline: none;
       cursor: pointer;
     }
@@ -445,53 +563,95 @@
     .volume-slider::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 16px;
-      height: 16px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #ffffff;
-      border: 2.5px solid var(--primary);
-      box-shadow: 0 2px 6px rgba(22, 119, 255, 0.25);
+      border: 3.5px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(166, 44, 28, 0.28);
       transition: transform 0.15s ease;
     }
 
     .volume-slider::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+      transform: scale(1.1);
     }
 
     .volume-slider::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
       background: #ffffff;
-      border: 2.5px solid var(--primary);
-      box-shadow: 0 2px 6px rgba(22, 119, 255, 0.25);
+      border: 3.5px solid var(--accent);
+      box-shadow: 0 2px 8px rgba(166, 44, 28, 0.28);
     }
 
-    /* Channel Grid */
-    .section-header {
+    /* Auxiliary Line Switch Footer inside Player Card */
+    .player-aux-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 0 4px 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .aux-hint {
+      font-size: calc(13.5px * var(--scale));
+      color: var(--text-muted);
+    }
+
+    .switch-line-btn {
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: calc(14px * var(--scale));
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .switch-line-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .switch-line-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Station List Section */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 4px 14px;
     }
 
     .section-title {
       margin: 0;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-secondary);
+      font-size: calc(20px * var(--scale));
+      font-weight: 800;
+      color: var(--text-main);
     }
 
-    .section-count {
-      font-size: 12px;
+    .section-hint {
+      font-size: calc(14.5px * var(--scale));
+      font-weight: 600;
       color: var(--text-muted);
     }
 
     .radio-buttons {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 14px;
+      margin-bottom: 24px;
     }
 
     .radio-button {
@@ -500,23 +660,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 15px 16px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      gap: 14px;
+      padding: 18px 18px;
+      min-height: 98px;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--border);
       background: var(--card-bg);
       color: var(--text-main);
       text-align: left;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
-      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      box-shadow: var(--shadow-station);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
       user-select: none;
     }
 
     .radio-button:hover {
-      transform: translateY(-1px);
-      border-color: var(--primary-border);
-      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+      border-color: var(--accent-border);
+      box-shadow: 0 8px 20px rgba(166, 44, 28, 0.1);
     }
 
     .radio-button:active {
@@ -524,117 +685,123 @@
     }
 
     .radio-button.is-active {
-      background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
+      background: linear-gradient(140deg, #d64935 0%, #a62c1c 100%);
       border-color: transparent;
       color: #ffffff;
-      box-shadow: var(--shadow-active);
+      box-shadow: 0 10px 26px rgba(166, 44, 28, 0.32);
     }
 
     .radio-button.is-active:hover {
-      background: linear-gradient(135deg, #2b85ff 0%, #0d62e6 100%);
-      transform: translateY(-1px);
+      background: linear-gradient(140deg, #de533f 0%, #b53221 100%);
     }
 
     .radio-button.is-loading {
-      background: linear-gradient(135deg, #f0f7ff 0%, #e6f4ff 100%);
-      border-color: var(--primary);
-      color: var(--primary-active);
-      box-shadow: 0 4px 14px rgba(22, 119, 255, 0.14);
+      background: linear-gradient(140deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #f59e0b;
+      color: #92400e;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.16);
     }
 
     .station-info {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
       min-width: 0;
+      flex: 1;
     }
 
-    .station-title-row {
+    .station-name {
+      font-size: calc(21px * var(--scale));
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+
+    .station-meta-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: 7px;
     }
 
-    .station-name {
-      font-size: 16.5px;
+    .station-tag {
+      font-size: calc(13.5px * var(--scale));
       font-weight: 700;
-      line-height: 1.3;
+      padding: 2px 9px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
     }
 
-    .station-freq {
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: var(--primary-soft);
-      color: var(--primary-active);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.01em;
-    }
-
-    .radio-button.is-active .station-freq {
+    .radio-button.is-active .station-tag {
       background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
     }
 
-    .station-desc {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+    .radio-button.is-loading .station-tag {
+      background: rgba(180, 83, 9, 0.12);
+      color: #92400e;
     }
 
-    .radio-button.is-active .station-desc {
-      color: rgba(255, 255, 255, 0.88);
+    .station-freq {
+      font-size: calc(13.5px * var(--scale));
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .radio-button.is-active .station-freq {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .radio-button.is-loading .station-freq {
+      color: #92400e;
     }
 
     .station-state-icon {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 36px;
-      height: 36px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       flex-shrink: 0;
-      background: #f0f6ff;
-      color: var(--primary);
+      background: var(--accent-soft);
+      color: var(--accent);
       transition: background 0.2s ease, color 0.2s ease;
     }
 
     .radio-button:hover .station-state-icon {
-      background: #dbeafe;
+      background: #fbe1dc;
     }
 
     .radio-button.is-active .station-state-icon {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       color: #ffffff;
     }
 
     .radio-button.is-loading .station-state-icon {
       background: #ffffff;
-      color: var(--primary);
-      box-shadow: 0 2px 8px rgba(22, 119, 255, 0.16);
+      color: var(--loading);
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.18);
     }
 
-    /* Smooth Spinner */
+    /* Spinners & Equalizer */
     .spinner {
-      width: 18px;
-      height: 18px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
-      border: 2.4px solid rgba(22, 119, 255, 0.22);
+      border: 3px solid rgba(180, 83, 9, 0.22);
       border-top-color: currentColor;
       border-right-color: currentColor;
       animation: spin 0.72s linear infinite;
     }
 
     .spinner-white {
-      width: 15px;
-      height: 15px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.35);
+      border: 2.6px solid rgba(255, 255, 255, 0.35);
       border-top-color: #ffffff;
       animation: spin 0.72s linear infinite;
     }
@@ -643,16 +810,15 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Fluid Equalizer Bars */
     .eq-bars {
       display: inline-flex;
       align-items: flex-end;
-      gap: 2.5px;
-      height: 16px;
+      gap: 3px;
+      height: 20px;
     }
 
     .eq-bars span {
-      width: 3px;
+      width: 3.5px;
       height: 100%;
       background: currentColor;
       border-radius: 999px;
@@ -674,86 +840,99 @@
     /* Schedule Card */
     .schedule-card {
       background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 15px 18px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      margin-bottom: 18px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-station);
+      margin-bottom: 20px;
     }
 
     .schedule-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .schedule-title {
       margin: 0;
-      font-size: 15px;
-      font-weight: 600;
+      font-size: calc(18px * var(--scale));
+      font-weight: 800;
       color: var(--text-main);
     }
 
     .toggle-btn {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text-secondary);
-      border-radius: 8px;
-      padding: 5px 11px;
-      font-size: 12.5px;
-      font-weight: 500;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-subtle);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 9px 16px;
+      font-size: calc(15px * var(--scale));
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
     .toggle-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: #f0f7ff;
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .schedule-list {
       list-style: none;
-      margin: 12px 0 0;
-      padding: 6px 0 0;
-      max-height: 260px;
+      margin: 14px 0 0;
+      padding: 10px 0 0;
+      max-height: 320px;
       overflow-y: auto;
-      border-top: 1px solid var(--border);
+      border-top: 1.5px solid var(--border);
     }
 
     .schedule-item {
       display: flex;
-      align-items: baseline;
-      gap: 12px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 13.5px;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      font-size: calc(16px * var(--scale));
       color: var(--text-secondary);
     }
 
     .schedule-item.is-current {
-      background: var(--primary-soft);
-      font-weight: 600;
-      color: var(--primary-active);
+      background: var(--accent-soft);
+      font-weight: 800;
+      color: var(--accent-dark);
     }
 
     .schedule-time {
       font-variant-numeric: tabular-nums;
+      font-weight: 700;
       color: var(--text-muted);
-      width: 46px;
+      width: 58px;
       flex-shrink: 0;
     }
 
     .schedule-item.is-current .schedule-time {
-      color: var(--primary-active);
+      color: var(--accent-dark);
+    }
+
+    .schedule-now-tag {
+      margin-left: auto;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      flex-shrink: 0;
     }
 
     .footer-note {
-      font-size: 12px;
+      font-size: calc(14px * var(--scale));
       color: var(--text-muted);
-      padding: 0 6px;
-      line-height: 1.65;
+      padding: 4px 8px;
+      line-height: 1.7;
       text-align: center;
     }
 
@@ -761,37 +940,42 @@
       display: none !important;
     }
 
-    @media (max-width: 560px) {
+    @media (max-width: 620px) {
       body {
-        padding: 16px 12px calc(26px + env(safe-area-inset-bottom, 0px));
+        padding: 14px 12px calc(28px + env(safe-area-inset-bottom, 0px));
       }
 
       .player-card {
-        padding: 16px;
+        padding: 18px 16px 16px;
       }
 
       .player-emblem {
-        width: 48px;
-        height: 48px;
-      }
-
-      .now-station {
-        font-size: 18px;
+        width: 56px;
+        height: 56px;
       }
 
       .radio-buttons {
         grid-template-columns: 1fr;
-        gap: 10px;
+        gap: 12px;
       }
 
-      .volume-wrap {
-        width: 100%;
-        margin-left: 0;
+      .radio-button {
+        min-height: 88px;
+        padding: 16px 16px;
       }
 
-      .volume-slider {
+      .volume-panel {
+        flex-wrap: wrap;
+      }
+
+      .volume-slider-wrap {
+        order: -1;
+        flex: 1 0 100%;
+        margin-bottom: 4px;
+      }
+
+      .vol-step-btn {
         flex: 1;
-        width: auto;
       }
     }
   </style>
@@ -801,17 +985,23 @@
     <header class="page-header">
       <div class="brand">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
             <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
-            <circle cx="12" cy="12" r="2"></circle>
+            <circle cx="12" cy="12" r="2.2"></circle>
             <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
             <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
           </svg>
         </span>
-        <h1 class="page-title">陕西广播电台</h1>
+        <div class="brand-text">
+          <h1 class="page-title">陕西广播电台</h1>
+        </div>
       </div>
-      <span class="page-clock" id="clock-display">--:--</span>
+
+      <div class="header-right">
+        <button type="button" class="font-toggle-btn" id="font-toggle-btn" aria-pressed="false" title="切换超大字体">大字</button>
+        <span class="page-clock" id="clock-display">--:--</span>
+      </div>
     </header>
 
     <section class="player-card" id="player-card" aria-label="当前播放控制">
@@ -823,10 +1013,10 @@
         <div class="player-emblem" id="player-emblem" aria-hidden="true">
           <span class="emblem-ripple"></span>
           <span id="emblem-icon">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
               <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
-              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="12" cy="12" r="2.2"></circle>
               <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
               <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
             </svg>
@@ -835,58 +1025,70 @@
 
         <div class="now-meta">
           <div class="now-header-row">
-            <span class="now-label">当前播放</span>
+            <span class="now-label">当前收听</span>
             <div class="status-badge" id="status-badge">
               <span class="status-dot"></span>
-              <span id="status-text">待机</span>
+              <span id="status-text">未播放</span>
             </div>
           </div>
-          <h2 class="now-station" id="current-station-name">请选择下方频道开始收听</h2>
-          <div class="now-program" id="current-program-name">点击任意频道即可直接播放</div>
+          <h2 class="now-station" id="current-station-name">点下面频道就能听</h2>
+          <div class="now-program" id="current-program-name">也可以直接点下方红按钮开始收听</div>
         </div>
       </div>
 
-      <div class="status-detail" id="status-detail">央广云听 HLS 主线路 + 蜻蜓 MP3 备用线路，支持自动切换</div>
+      <div class="status-detail" id="status-detail">声音不响时，请先看看手机侧边音量有没有开大</div>
 
-      <div class="controls-row">
-        <button type="button" class="ctrl-btn ctrl-btn-primary" id="play-pause-btn" disabled>
+      <div class="primary-actions">
+        <button type="button" class="play-hero-btn" id="play-pause-btn">
           <span id="play-btn-icon" style="display:inline-flex;align-items:center;"></span>
-          <span id="play-btn-text">播放</span>
+          <span id="play-btn-text">开始播放</span>
         </button>
-        <button type="button" class="ctrl-btn" id="switch-line-btn" disabled>切换线路</button>
-        <button type="button" class="ctrl-btn hidden" id="retry-btn">重新连接</button>
+        <button type="button" class="retry-hero-btn hidden" id="retry-btn">重新连接</button>
+      </div>
 
-        <div class="volume-wrap">
-          <button type="button" class="mute-btn" id="mute-btn" aria-label="静音切换" title="静音切换">
-            <svg id="vol-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-            </svg>
-          </button>
-          <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="0.9" aria-label="音量调节">
+      <div class="volume-panel" aria-label="音量调节">
+        <button type="button" class="vol-step-btn" id="vol-down-btn" aria-label="调小声音">－ 小声</button>
+        <div class="volume-slider-wrap">
+          <div class="volume-label-row">
+            <span>声音大小</span>
+            <span id="volume-percent">90%</span>
+          </div>
+          <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="0.9" aria-label="音量滑块">
         </div>
+        <button type="button" class="vol-step-btn" id="vol-up-btn" aria-label="调大声音">＋ 大声</button>
+        <button type="button" class="mute-btn" id="mute-btn" aria-label="静音切换" title="静音或恢复声音">
+          <svg id="vol-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="player-aux-row">
+        <span class="aux-hint" id="line-hint">信号卡顿或没声音？可点右侧换条线路</span>
+        <button type="button" class="switch-line-btn" id="switch-line-btn" disabled>换条线路</button>
       </div>
     </section>
 
     <section aria-label="频道列表">
       <div class="section-header">
-        <h2 class="section-title">陕西广播电视台 · 在播频率</h2>
-        <span class="section-count">共 6 套</span>
+        <h2 class="section-title">选择广播频道</h2>
+        <span class="section-hint">点一下就能听</span>
       </div>
       <div class="radio-buttons" id="station-list"></div>
     </section>
 
     <section class="schedule-card hidden" id="schedule-card" aria-label="参考节目单">
       <div class="schedule-header">
-        <h3 class="schedule-title" id="schedule-title">参考节目单</h3>
-        <button type="button" class="toggle-btn" id="schedule-toggle-btn">展开全部</button>
+        <h3 class="schedule-title" id="schedule-title">今日参考节目单</h3>
+        <button type="button" class="toggle-btn" id="schedule-toggle-btn">查看全部</button>
       </div>
       <ul class="schedule-list hidden" id="schedule-list"></ul>
     </section>
 
     <footer class="footer-note">
-      提示：原陕西故事广播（2024年底停播）、原陕西戏曲广播与都市广播（2025年底停播）均已下线，部分原节目已分别并入经济广播、农村广播和新闻广播。
+      说明：原陕西故事广播已并入经济广播，原戏曲广播并入农村广播，原都市广播并入新闻广播。
     </footer>
   </main>
 
@@ -896,13 +1098,14 @@
     (function () {
       const STORAGE_KEY_STATION = 'sx_radio_last_station';
       const STORAGE_KEY_VOLUME = 'sx_radio_volume';
+      const STORAGE_KEY_FONT = 'sx_radio_large_text';
       const CONNECT_TIMEOUT_MS = 10000;
 
       const ICONS = {
-        play: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>',
-        pause: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1"></rect><rect x="13.5" y="4" width="4.5" height="16" rx="1"></rect></svg>',
+        play: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>',
+        pause: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4.5" height="16" rx="1"></rect><rect x="13.5" y="4" width="4.5" height="16" rx="1"></rect></svg>',
         stop: '<span class="spinner-white" aria-hidden="true"></span>',
-        radioWave: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>',
+        radioWave: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path><circle cx="12" cy="12" r="2.2"></circle><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path></svg>',
         eq: '<div class="eq-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>',
         spinner: '<span class="spinner" aria-hidden="true"></span>'
       };
@@ -961,66 +1164,72 @@
         {
           id: 'country',
           name: '陕西农村广播',
-          freq: 'AM900 / FM104.9',
+          tag: '戏曲 · 养生',
+          freq: 'FM104.9 / AM900',
           desc: '三农服务与戏曲生活（含原戏曲广播）',
           streams: [
-            { label: '央广主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxncgb/playlist.m3u8' },
-            { label: '蜻蜓备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/1602/64k.mp3' }
+            { label: '1号主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxncgb/playlist.m3u8' },
+            { label: '2号备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/1602/64k.mp3' }
           ],
           schedule: countrySchedule
         },
         {
           id: 'news',
           name: '陕西新闻广播',
+          tag: '新闻 · 民生',
           freq: 'FM106.6 / AM693',
           desc: '时政民生与新闻资讯（含原都市广播）',
           streams: [
-            { label: '央广主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxxwgb/playlist.m3u8' },
-            { label: '蜻蜓备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/1600/64k.mp3' }
+            { label: '1号主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxxwgb/playlist.m3u8' },
+            { label: '2号备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/1600/64k.mp3' }
           ],
           schedule: newsSchedule
         },
         {
           id: 'traffic',
           name: '陕西交通广播',
+          tag: '路况 · 热点',
           freq: 'FM91.6',
           desc: '全省实时路况、出行服务与热点资讯',
           streams: [
-            { label: '央广主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxjtgb/playlist.m3u8' },
-            { label: '蜻蜓备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/1601/64k.mp3' }
+            { label: '1号主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxjtgb/playlist.m3u8' },
+            { label: '2号备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/1601/64k.mp3' }
           ],
           schedule: null
         },
         {
           id: 'economy',
           name: '陕西经济广播',
+          tag: '故事 · 生活',
           freq: 'FM89.6',
           desc: '财经消费与汽车生活（含原故事广播）',
           streams: [
-            { label: '央广主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxjjgb/playlist.m3u8' },
-            { label: '蜻蜓备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/1603/64k.mp3' }
+            { label: '1号主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxjjgb/playlist.m3u8' },
+            { label: '2号备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/1603/64k.mp3' }
           ],
           schedule: null
         },
         {
           id: 'music',
           name: '陕西音乐广播',
+          tag: '音乐 · 文艺',
           freq: 'FM98.8',
           desc: '流行音乐、榜单推介与文艺伴随',
           streams: [
-            { label: '央广主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxyygb/playlist.m3u8' },
-            { label: '蜻蜓备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/4873/64k.mp3' }
+            { label: '1号主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxyygb/playlist.m3u8' },
+            { label: '2号备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/4873/64k.mp3' }
           ],
           schedule: null
         },
         {
           id: 'kids',
           name: '陕西青少广播',
+          tag: '经典金曲',
           freq: 'FM105.5',
           desc: '好听1055 · 经典流行金曲与青少年节目',
           streams: [
-            { label: '央广主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxqcgb/playlist.m3u8' },
-            { label: '蜻蜓备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/4885/64k.mp3' }
+            { label: '1号主线路', type: 'hls', url: 'https://satellitepull.cnr.cn/live/wxsxxqcgb/playlist.m3u8' },
+            { label: '2号备用线', type: 'mp3', url: 'https://lhttp.qingting.fm/live/4885/64k.mp3' }
           ],
           schedule: null
         }
@@ -1040,10 +1249,15 @@
       const playBtnIcon = document.getElementById('play-btn-icon');
       const playBtnText = document.getElementById('play-btn-text');
       const switchLineBtn = document.getElementById('switch-line-btn');
+      const lineHintEl = document.getElementById('line-hint');
       const retryBtn = document.getElementById('retry-btn');
       const muteBtn = document.getElementById('mute-btn');
+      const volDownBtn = document.getElementById('vol-down-btn');
+      const volUpBtn = document.getElementById('vol-up-btn');
       const volIcon = document.getElementById('vol-icon');
       const volumeSlider = document.getElementById('volume-slider');
+      const volumePercentEl = document.getElementById('volume-percent');
+      const fontToggleBtn = document.getElementById('font-toggle-btn');
       const scheduleCardEl = document.getElementById('schedule-card');
       const scheduleTitleEl = document.getElementById('schedule-title');
       const scheduleToggleBtn = document.getElementById('schedule-toggle-btn');
@@ -1058,7 +1272,8 @@
         lastVolume: 0.9,
         connectTimer: null,
         failoverAttempted: false,
-        hlsInstance: null
+        hlsInstance: null,
+        largeText: false
       };
 
       function safeGetStorage(key) {
@@ -1115,6 +1330,15 @@
         }
       }
 
+      function applyLargeText(enabled) {
+        state.largeText = Boolean(enabled);
+        document.documentElement.classList.toggle('large-text', state.largeText);
+        fontToggleBtn.classList.toggle('is-on', state.largeText);
+        fontToggleBtn.setAttribute('aria-pressed', String(state.largeText));
+        fontToggleBtn.textContent = state.largeText ? '标准字' : '超大字';
+        safeSetStorage(STORAGE_KEY_FONT, state.largeText ? '1' : '0');
+      }
+
       function updateStatusUI(status, badgeLabel, detailText, isError) {
         state.status = status;
 
@@ -1141,19 +1365,19 @@
         }
 
         const hasStation = Boolean(getActiveStation());
-        playPauseBtn.disabled = !hasStation;
         switchLineBtn.disabled = !hasStation;
         retryBtn.classList.toggle('hidden', status !== 'error');
 
+        playPauseBtn.classList.toggle('is-playing-btn', status === 'playing');
         if (status === 'playing') {
           playBtnIcon.innerHTML = ICONS.pause;
-          playBtnText.textContent = '暂停';
+          playBtnText.textContent = '暂停播放';
         } else if (status === 'loading') {
           playBtnIcon.innerHTML = ICONS.stop;
-          playBtnText.textContent = '连接中';
+          playBtnText.textContent = '正在连接...';
         } else {
           playBtnIcon.innerHTML = ICONS.play;
-          playBtnText.textContent = '播放';
+          playBtnText.textContent = hasStation ? '继续播放' : '开始播放';
         }
 
         renderStations();
@@ -1178,26 +1402,26 @@
           const info = document.createElement('div');
           info.className = 'station-info';
 
-          const titleRow = document.createElement('div');
-          titleRow.className = 'station-title-row';
-
           const nameSpan = document.createElement('span');
           nameSpan.className = 'station-name';
           nameSpan.textContent = station.name;
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'station-meta-row';
+
+          const tagSpan = document.createElement('span');
+          tagSpan.className = 'station-tag';
+          tagSpan.textContent = station.tag;
 
           const freqSpan = document.createElement('span');
           freqSpan.className = 'station-freq';
           freqSpan.textContent = station.freq;
 
-          titleRow.appendChild(nameSpan);
-          titleRow.appendChild(freqSpan);
+          metaRow.appendChild(tagSpan);
+          metaRow.appendChild(freqSpan);
 
-          const descDiv = document.createElement('div');
-          descDiv.className = 'station-desc';
-          descDiv.textContent = station.desc;
-
-          info.appendChild(titleRow);
-          info.appendChild(descDiv);
+          info.appendChild(nameSpan);
+          info.appendChild(metaRow);
 
           const iconWrap = document.createElement('div');
           iconWrap.className = 'station-state-icon';
@@ -1231,18 +1455,19 @@
 
         const current = getCurrentProgram(station.schedule);
         currentProgramNameEl.textContent = current
-          ? `当前参考节目：${current.item.name}（${current.item.time}起）`
+          ? `现在播：${current.item.name}（${current.item.time}起）`
           : station.desc;
 
         scheduleCardEl.classList.remove('hidden');
-        scheduleTitleEl.textContent = `${station.name} · 参考节目单`;
-        scheduleToggleBtn.textContent = state.scheduleExpanded ? '收起节目单' : '展开全部';
+        scheduleTitleEl.textContent = `${station.name} · 节目单`;
+        scheduleToggleBtn.textContent = state.scheduleExpanded ? '收起节目单' : '查看全部';
         scheduleListEl.classList.toggle('hidden', !state.scheduleExpanded);
 
         scheduleListEl.innerHTML = '';
         station.schedule.forEach((entry, idx) => {
+          const isCurrent = current && current.index === idx;
           const li = document.createElement('li');
-          li.className = 'schedule-item' + (current && current.index === idx ? ' is-current' : '');
+          li.className = 'schedule-item' + (isCurrent ? ' is-current' : '');
 
           const timeEl = document.createElement('span');
           timeEl.className = 'schedule-time';
@@ -1253,6 +1478,14 @@
 
           li.appendChild(timeEl);
           li.appendChild(nameEl);
+
+          if (isCurrent) {
+            const nowBadge = document.createElement('span');
+            nowBadge.className = 'schedule-now-tag';
+            nowBadge.textContent = '当前';
+            li.appendChild(nowBadge);
+          }
+
           scheduleListEl.appendChild(li);
         });
       }
@@ -1290,9 +1523,23 @@
             if (err && err.name === 'AbortError') return;
             if (err && err.name === 'NotAllowedError') {
               clearConnectTimer();
-              updateStatusUI('paused', '待播放', '浏览器拦截了自动播放，请点击“播放”按钮开始收听', false);
+              updateStatusUI('paused', '待播放', '请点一下上面的“继续播放”大按钮即可出声', false);
             }
           });
+        }
+      }
+
+      function selectStation(stationId, autoStart) {
+        state.stationId = stationId;
+        state.streamIndex = 0;
+        state.failoverAttempted = false;
+        safeSetStorage(STORAGE_KEY_STATION, stationId);
+
+        const station = getActiveStation();
+        currentStationNameEl.textContent = station.name;
+        renderSchedule();
+        if (autoStart) {
+          startStream(0);
         }
       }
 
@@ -1306,16 +1553,7 @@
           }
           return;
         }
-
-        state.stationId = stationId;
-        state.streamIndex = 0;
-        state.failoverAttempted = false;
-        safeSetStorage(STORAGE_KEY_STATION, stationId);
-
-        const station = getActiveStation();
-        currentStationNameEl.textContent = station.name;
-        renderSchedule();
-        startStream(0);
+        selectStation(stationId, true);
       }
 
       function startStream(streamIdx) {
@@ -1327,8 +1565,9 @@
         state.streamIndex = streamIdx;
         const stream = station.streams[streamIdx];
 
-        switchLineBtn.textContent = `切线 · ${stream.label}`;
-        updateStatusUI('loading', '连接中', `正在缓冲 ${station.name}（${stream.label}）...`, false);
+        lineHintEl.textContent = `当前使用：${stream.label}（卡顿时点右侧切换）`;
+        switchLineBtn.textContent = '换条线路';
+        updateStatusUI('loading', '连接中', `正在接通 ${station.name}，请稍等两秒...`, false);
 
         player.pause();
         player.removeAttribute('src');
@@ -1336,7 +1575,7 @@
 
         state.connectTimer = setTimeout(() => {
           if (state.status === 'loading') {
-            attemptFailover('连接超时');
+            attemptFailover('连接稍慢');
           }
         }, CONNECT_TIMEOUT_MS);
 
@@ -1357,7 +1596,7 @@
             });
             hls.on(window.Hls.Events.ERROR, (_, data) => {
               if (data && data.fatal) {
-                attemptFailover('HLS 线路异常');
+                attemptFailover('主线路暂不通');
               }
             });
           } else if (player.canPlayType('application/vnd.apple.mpegurl')) {
@@ -1365,7 +1604,7 @@
             player.load();
             safePlay();
           } else {
-            attemptFailover('当前浏览器不支持 HLS');
+            attemptFailover('自动切换备用线路');
             return;
           }
         } else {
@@ -1384,11 +1623,10 @@
         player.removeAttribute('src');
         player.load();
         const station = getActiveStation();
-        const stream = station ? station.streams[state.streamIndex] : null;
         updateStatusUI(
           'paused',
           '已暂停',
-          station ? `已暂停 ${station.name}（${stream.label}）` : '已暂停',
+          station ? `已暂停 ${station.name}，点上面按钮继续听` : '已暂停',
           false
         );
       }
@@ -1405,28 +1643,40 @@
           const nextStream = station.streams[nextIdx];
           updateStatusUI(
             'loading',
-            '切换线路',
-            `${reason}，正在自动切换至${nextStream.label}...`,
+            '换线中',
+            `${reason}，正在自动切换到${nextStream.label}...`,
             false
           );
           startStream(nextIdx);
         } else {
           updateStatusUI(
             'error',
-            '连接失败',
-            `${station.name} 主备线路均暂时无法连接，请检查网络或点击“重新连接”`,
+            '没连上',
+            `${station.name} 暂时连不上，请检查网络后点“重新连接”`,
             true
           );
         }
       }
 
-      function updateVolumeSliderFill() {
-        const pct = Math.round((player.muted ? 0 : player.volume) * 100);
-        volumeSlider.style.background = `linear-gradient(to right, var(--primary) ${pct}%, #dbe4f0 ${pct}%)`;
+      function setVolume(vol) {
+        const clamped = Math.max(0, Math.min(1, Math.round(vol * 20) / 20));
+        player.volume = clamped;
+        player.muted = clamped === 0;
+        volumeSlider.value = String(clamped);
+        if (clamped > 0) {
+          state.lastVolume = clamped;
+          safeSetStorage(STORAGE_KEY_VOLUME, clamped);
+        }
+        updateVolumeUI();
       }
 
-      function updateVolumeIcon() {
+      function updateVolumeUI() {
         const muted = player.muted || player.volume === 0;
+        const pct = Math.round((muted ? 0 : player.volume) * 100);
+        volumeSlider.style.background = `linear-gradient(to right, var(--accent) ${pct}%, #ddd6cb ${pct}%)`;
+        volumePercentEl.textContent = muted ? '已静音' : `${pct}%`;
+        muteBtn.classList.toggle('is-muted', muted);
+
         if (muted) {
           volIcon.innerHTML =
             '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
@@ -1438,7 +1688,6 @@
             '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
             '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
         }
-        updateVolumeSliderFill();
       }
 
       function updateClock() {
@@ -1453,18 +1702,16 @@
         clearConnectTimer();
         const station = getActiveStation();
         if (!station) return;
-        const stream = station.streams[state.streamIndex];
-        updateStatusUI('playing', 'LIVE 直播中', `正在收听 ${station.name} · ${stream.label}`, false);
+        updateStatusUI('playing', '正在播放', `正在收听 ${station.name} · 直播中`, false);
       });
 
       player.addEventListener('waiting', () => {
         if (state.status === 'playing') {
           const station = getActiveStation();
-          const stream = station ? station.streams[state.streamIndex] : null;
           updateStatusUI(
             'loading',
             '缓冲中',
-            station ? `${station.name}（${stream.label}）正在缓冲...` : '正在缓冲...',
+            station ? `${station.name} 正在缓冲，请稍等...` : '正在缓冲...',
             false
           );
         }
@@ -1472,12 +1719,15 @@
 
       player.addEventListener('error', () => {
         if (state.status === 'idle' || state.status === 'paused') return;
-        attemptFailover('当前线路连接失败');
+        attemptFailover('当前线路暂不通');
       });
 
       // Controls
       playPauseBtn.addEventListener('click', () => {
-        if (!getActiveStation()) return;
+        if (!getActiveStation()) {
+          selectStation(STATIONS[0].id, true);
+          return;
+        }
         if (state.status === 'playing' || state.status === 'loading') {
           pausePlayback();
         } else {
@@ -1500,28 +1750,36 @@
         startStream(0);
       });
 
+      volDownBtn.addEventListener('click', () => {
+        const current = player.muted ? 0 : player.volume;
+        setVolume(current - 0.15);
+      });
+
+      volUpBtn.addEventListener('click', () => {
+        const current = player.muted ? 0 : player.volume;
+        setVolume(current + 0.15);
+      });
+
       muteBtn.addEventListener('click', () => {
         if (player.muted || player.volume === 0) {
           player.muted = false;
-          player.volume = state.lastVolume > 0 ? state.lastVolume : 0.9;
-          volumeSlider.value = String(player.volume);
+          const restored = state.lastVolume > 0 ? state.lastVolume : 0.9;
+          player.volume = restored;
+          volumeSlider.value = String(restored);
         } else {
           state.lastVolume = player.volume;
           player.muted = true;
           volumeSlider.value = '0';
         }
-        updateVolumeIcon();
+        updateVolumeUI();
       });
 
       volumeSlider.addEventListener('input', () => {
-        const v = Number(volumeSlider.value);
-        player.volume = v;
-        player.muted = v === 0;
-        if (v > 0) {
-          state.lastVolume = v;
-          safeSetStorage(STORAGE_KEY_VOLUME, v);
-        }
-        updateVolumeIcon();
+        setVolume(Number(volumeSlider.value));
+      });
+
+      fontToggleBtn.addEventListener('click', () => {
+        applyLargeText(!state.largeText);
       });
 
       scheduleToggleBtn.addEventListener('click', () => {
@@ -1531,15 +1789,15 @@
 
       document.addEventListener('keydown', (e) => {
         if (e.code === 'Space' && !['INPUT', 'BUTTON', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
-          if (getActiveStation()) {
-            e.preventDefault();
-            playPauseBtn.click();
-          }
+          e.preventDefault();
+          playPauseBtn.click();
         }
       });
 
       // Initialize
       playBtnIcon.innerHTML = ICONS.play;
+      applyLargeText(safeGetStorage(STORAGE_KEY_FONT) === '1');
+
       const savedVol = parseFloat(safeGetStorage(STORAGE_KEY_VOLUME));
       if (!Number.isNaN(savedVol) && savedVol >= 0 && savedVol <= 1) {
         state.lastVolume = savedVol;
@@ -1548,15 +1806,15 @@
       } else {
         player.volume = 0.9;
       }
-      updateVolumeIcon();
+      updateVolumeUI();
 
       const savedStationId = safeGetStorage(STORAGE_KEY_STATION);
       if (savedStationId && STATIONS.some(s => s.id === savedStationId)) {
         state.stationId = savedStationId;
         const station = getActiveStation();
         currentStationNameEl.textContent = station.name;
-        switchLineBtn.textContent = `切线 · ${station.streams[0].label}`;
-        updateStatusUI('paused', '已就绪', `已恢复上次收听频道：${station.name}，点击“播放”开始收听`, false);
+        lineHintEl.textContent = `上次收听：${station.name}（卡顿时可点右侧换线）`;
+        updateStatusUI('paused', '已就绪', `已为您记住上次的 ${station.name}，点上面红按钮就能听`, false);
         renderSchedule();
       } else {
         renderStations();
